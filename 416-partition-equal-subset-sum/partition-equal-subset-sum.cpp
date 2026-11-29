@@ -25,6 +25,8 @@ public:
             dp[n-1][target] = 1;
         }
 
+        //If we took index from any index till n-1 . Thereby ,0 sum is always achiveable.
+
         for(int i = 0;i < n;i++) {
             dp[i][0] = 1;
         }
@@ -44,6 +46,9 @@ public:
         }
 
         return dp[0][target];
+
+        //TC : O(n^2)
+        //SC : O(n^2)
 
     }
 };
