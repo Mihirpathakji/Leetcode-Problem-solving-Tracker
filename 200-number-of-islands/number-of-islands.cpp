@@ -1,39 +1,22 @@
 class Solution {
 public:
 
-    void mybfs(int i,int j,queue<pair<int,int>>& q,vector<vector<bool>>& visited,vector<vector<char>>& grid) {
+    void dfs(int row,int col,vector<vector<bool>>&visited,vector<vector<char>>&grid) {
 
+        //1.
         int m = grid.size();
-        int n = grid[0].size();
+        int n = grid[0].size(); 
+        visited[row][col] = 1;//We had visited it.      
 
-        visited[i][j] = true;
-        q.push({i,j});
+        //Went to all of it's Neighbours and marked them as visited who are the land.
 
-        while(!q.empty()) {
-            
-            int row = q.front().first;
-            int col = q.front().second;
-
-            q.pop();
-
-            //Check all it's neighbours :
-
-            for(int l = -1;l <= 1;l++) {
-                for(int r = -1;r <= 1;r++) {
-                    if(abs(l*r)!=1) {
-
-                        if(row+l >=0 && row+l <m && col+r >=0 && col+r<n && grid[row+l][col+r] == '1' && visited[row+l][col+r] == false) {
-
-                            q.push({row+l,col+r});
-                            visited[row+l][col+r] = true;
-                        }
-                    }
-                }
+        vector<int>row_dir = {0,-1,0,1};
+        vector<int>col_dir = {-1,0,1,0};
+    
+        for(int i = 0;i < 4;i++) {
+            if( ((row + row_dir[i] >=0) && (row + row_dir[i] < m)) &&  (col + col_dir[i] >=0 && col + col_dir[i] < n) && (visited[row+row_dir[i]][col+ col_dir[i]] == false) && ( grid[row+row_dir[i]][col+col_dir[i]] == '1') ){
+                dfs(row+row_dir[i],col + col_dir[i],visited,grid);
             }
-
-            //{-1,0},{1,0},{0,1},{0,-1}
-            //nope : {-1,-1},{-1,1},{1,-1},{1,1} ->abs(mul)!=1
-
         }
 
     }
@@ -45,22 +28,23 @@ public:
 
         vector<vector<bool>>visited(m,vector<bool>(n,false));
 
-        int bfs_counts = 0;
-        queue<pair<int,int>>q;
+        int counts = 0;
 
         for(int i = 0;i < m;i++) {
             for(int j = 0;j < n;j++) {
-                if(visited[i][j] == false  && grid[i][j] == '1') {
-                    bfs_counts++;
-                    mybfs(i,j,q,visited,grid);
+
+                //0.0.   
+
+                if(!visited[i][j] && grid[i][j] == '1') {
+                    dfs(i,j,visited,grid);//0.0
+                    counts++;//1.
                 }
             }
         }
-        
-        return bfs_counts;
-        
-        //TC : O(m*n) + O(4*m*n)
 
-        //SC : O(m*n)
+        return counts;
+        //TC : O(V+E).
+        //SC : O(V).
+        
     }
 };
