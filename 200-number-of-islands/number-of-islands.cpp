@@ -3,12 +3,9 @@ public:
 
     void dfs(int row,int col,vector<vector<bool>>&visited,vector<vector<char>>&grid) {
 
-        //1.
         int m = grid.size();
         int n = grid[0].size(); 
-        visited[row][col] = 1;//We had visited it.      
-
-        //Went to all of it's Neighbours and marked them as visited who are the land.
+        visited[row][col] = 1;
 
         vector<int>row_dir = {0,-1,0,1};
         vector<int>col_dir = {-1,0,1,0};
@@ -33,11 +30,9 @@ public:
         for(int i = 0;i < m;i++) {
             for(int j = 0;j < n;j++) {
 
-                //0.0.   
-
                 if(!visited[i][j] && grid[i][j] == '1') {
-                    dfs(i,j,visited,grid);//0.0
-                    counts++;//1.
+                    dfs(i,j,visited,grid);
+                    counts++;
                 }
             }
         }
