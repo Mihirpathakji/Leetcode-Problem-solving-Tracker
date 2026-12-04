@@ -1,1 +1,1 @@
-<h2>number-of-enclaves Notes</h2><hr>[ Time taken: 29m 48s ]
+<h2>number-of-enclaves Notes</h2><hr>[ Time taken: 18m 3s ]
