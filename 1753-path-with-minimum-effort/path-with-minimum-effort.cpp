@@ -17,9 +17,6 @@ public:
 
         while(!pq.empty()) {
 
-
-            //TAKING OUT MINIMUM IF THE SAME CELL HAS THE MULTIPLE efforts.
-
             int prev_effort = pq.top().first;//0.1.
             int row = pq.top().second.first;//0.0.
             int col = pq.top().second.second;//0.1.
@@ -32,10 +29,6 @@ public:
             vector<int>col_dir = {-1,0,1,0};
 
             for(int i = 0;i < 4;i++) { 
-
-                //This is we are traversing a path so inorder to traverse a path. We need to take the maximum of all the absolute differences.
-
-                //Taking max while traversing a path.
 
                 if(row + row_dir[i] >=0 && row + row_dir[i] < m && col+ col_dir[i]>=0 && col + col_dir[i] < n && (max(prev_effort ,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]))  < effort[row+row_dir[i]][col+col_dir[i]] )  )  {
 
