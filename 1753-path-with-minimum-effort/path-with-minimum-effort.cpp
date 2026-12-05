@@ -23,8 +23,6 @@ public:
 
             pq.pop();
 
-            //Perform BFS :
-
             vector<int>row_dir = {0,-1,0,1};
             vector<int>col_dir = {-1,0,1,0};
 
