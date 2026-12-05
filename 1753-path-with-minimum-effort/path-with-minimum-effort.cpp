@@ -17,7 +17,10 @@ public:
 
         while(!pq.empty()) {
 
-            int min_effort = pq.top().first;//0.1.
+
+            //TAKING OUT MINIMUM IF THE SAME CELL HAS THE MULTIPLE efforts.
+
+            int prev_effort = pq.top().first;//0.1.
             int row = pq.top().second.first;//0.0.
             int col = pq.top().second.second;//0.1.
 
@@ -29,10 +32,15 @@ public:
             vector<int>col_dir = {-1,0,1,0};
 
             for(int i = 0;i < 4;i++) { 
-                if(row + row_dir[i] >=0 && row + row_dir[i] < m && col+ col_dir[i]>=0 && col + col_dir[i] < n && (max(min_effort ,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]))  < effort[row+row_dir[i]][col+col_dir[i]] )  )  {
+
+                //This is we are traversing a path so inorder to traverse a path. We need to take the maximum of all the absolute differences.
+
+                //Taking max while traversing a path.
+
+                if(row + row_dir[i] >=0 && row + row_dir[i] < m && col+ col_dir[i]>=0 && col + col_dir[i] < n && (max(prev_effort ,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]))  < effort[row+row_dir[i]][col+col_dir[i]] )  )  {
 
 
-                    effort[row+row_dir[i]][col+col_dir[i]] =  max(min_effort,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]));//1.2.
+                    effort[row+row_dir[i]][col+col_dir[i]] =  max(prev_effort,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]));//1.2.
 
                     pq.push({  effort[row+row_dir[i]][col+col_dir[i]] ,{row+row_dir[i],col+col_dir[i]}});//.
                 }
@@ -41,6 +49,9 @@ public:
         }
 
         return effort[m-1][n-1];
-        
-    }
+
+        //  TC : O(m*n*(log(m*n)))
+        //  SC : O(m*n)
+
+    }   
 };
