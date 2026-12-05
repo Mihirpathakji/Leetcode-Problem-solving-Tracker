@@ -3,13 +3,12 @@ public:
 
     int minimumEffortPath(vector<vector<int>>& heights) {
 
-
         int m = heights.size();
         int n = heights[0].size();
 
         priority_queue<pair<int,pair<int,int>>,vector<pair<int,pair<int,int>>>,greater<pair<int,pair<int,int>>>>pq;
 
-        vector<vector<int>>effort(m,vector<int>(n,INT_MAX));
+        vector<vector<int>>effort(m,vector<int>(n,INT_MAX));//
 
         effort[0][0] = 0;
 
@@ -17,9 +16,9 @@ public:
 
         while(!pq.empty()) {
 
-            int prev_effort = pq.top().first;//0.1.
-            int row = pq.top().second.first;//0.0.
-            int col = pq.top().second.second;//0.1.
+            int prev_effort = pq.top().first;//0.1.1.   
+            int row = pq.top().second.first;//0.0.2.
+            int col = pq.top().second.second;//0.1.2.
 
             pq.pop();
 
@@ -30,18 +29,19 @@ public:
 
                 if(row + row_dir[i] >=0 && row + row_dir[i] < m && col+ col_dir[i]>=0 && col + col_dir[i] < n && (max(prev_effort ,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]))  < effort[row+row_dir[i]][col+col_dir[i]] )  )  {
 
-
-                    effort[row+row_dir[i]][col+col_dir[i]] =  max(prev_effort,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]));//1.2.
+                    effort[row+row_dir[i]][col+col_dir[i]] =  max(prev_effort,abs(heights[row+row_dir[i]][col+col_dir[i]] - heights[row][col]));//1.1.
 
                     pq.push({  effort[row+row_dir[i]][col+col_dir[i]] ,{row+row_dir[i],col+col_dir[i]}});//.
-                }
+        
+                } 
+                
             }
 
         }
 
         return effort[m-1][n-1];
 
-        //  TC : O(m*n*(log(m*n)))
+        //  TC : O(m*n*4*(log(m*n)))
         //  SC : O(m*n)
 
     }   
