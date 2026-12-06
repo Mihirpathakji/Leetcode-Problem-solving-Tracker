@@ -21,26 +21,30 @@ public:
         }
 
         vector<int>prices(n,INT_MAX); 
-        prices[src] = 0;      
+
+        prices[src] = 0;     
 
         while(!pq.empty()) {
 
-            int current_stops = pq.front().first; 
-            int u = pq.front().second.first;
-            int prev_cost = pq.front().second.second;
+            int current_stops = pq.front().first; //
+            int u = pq.front().second.first;//
+            int prev_cost = pq.front().second.second;//0.500.
 
-            pq.pop();
+            pq.pop();//
 
             for(auto it : adj_list[u]) {
-                int current_cost = it.second;
-                int v = it.first;
+                
+                int current_cost = it.second;//100.500.100.
 
-                if(current_stops +1<=k+1 && prices[v] > prev_cost+current_cost) {
-                    prices[v] =  prev_cost+current_cost;
-                    pq.push({current_stops+1,{v,prices[v]}});
+                int v = it.first;//1.2.2.
+
+                if(current_stops <= k && prices[v] > prev_cost + current_cost) {
+                    prices[v] =  prev_cost + current_cost;//.
+                    pq.push({current_stops+1 , { v , prices[v]}});//
                 }
 
             }
+
         }
 
         if(prices[dst] == INT_MAX) {
@@ -49,6 +53,8 @@ public:
 
         return prices[dst];
 
+        //TC : O((V + E*K))
+        //SC : O(V + E*K)
         
     }
 };
