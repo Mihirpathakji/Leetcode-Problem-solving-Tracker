@@ -15,6 +15,7 @@ public:
             break;
         }   
 
+        //Find part that lies surely to right.
         int j = i;
 
         for(j = i;j < n;j++) {
@@ -25,6 +26,8 @@ public:
 
         vector<vector<int>>result;
 
+        //Push elements left to the newIntervals.
+
         int l = 0;
         for(int l = 0;l < i;l++) {
             result.push_back(intervals[l]);
@@ -33,7 +36,7 @@ public:
         int min_left = newInterval[0];
         int max_right = newInterval[1];
 
-        //these are neither to the left of the new nor to the right of the new . These are overlapping intervals.
+        //these are neither to the left of the newInterval nor to the right of the newInterval . These are overlapping intervals. So merge them.
 
         for(int k = i;k < j;k++) {
             min_left = min(min_left,intervals[k][0]);
