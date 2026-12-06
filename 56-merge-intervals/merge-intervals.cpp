@@ -19,33 +19,20 @@ public:
             
             int currs = intervals[i+1][0];
             int curre = intervals[i+1][1];
-            if((e >= currs && e <= curre)) {
-                if(i == intervals.size()-2) {
-                    enditer = true;
-                }
+
+            if((e >= currs && e <= curre) || (currs >= s && currs <= e)) {
                 s = min(s,currs);
                 e = max(e,curre);
             }
-            else if(currs >= s && currs <= e) {
-                if(i == intervals.size()-2) {
-                    enditer = true;
-                }
-                s = min(s,currs);
-                e = max(e,curre);
-            }
+
             else {
-                if(i == intervals.size()-2) {
-                    enditer = true;
-                }
                 ans.push_back({s,e});
                 s = currs;
                 e = curre;
             }
         }
 
-        if(enditer) {
-            ans.push_back({s,e});
-        }
+        ans.push_back({s,e});
         
         return ans;
     }
