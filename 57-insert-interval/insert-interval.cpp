@@ -5,6 +5,8 @@ public:
 
         int n = intervals.size();
 
+        //Find part that falls surely to the left of the newInterval.
+
         int i = 0;
         for(i = 0;i < n;i++) {
             if(intervals[i][1] < newInterval[0]) {
@@ -14,9 +16,10 @@ public:
         }   
 
         int j = i;
+
         for(j = i;j < n;j++) {
             if(intervals[j][0] > newInterval[1]) {
-                break;
+                break;//j = 1.
             }
         }
 
@@ -29,6 +32,8 @@ public:
 
         int min_left = newInterval[0];
         int max_right = newInterval[1];
+
+        //these are neither to the left of the new nor to the right of the new . These are overlapping intervals.
 
         for(int k = i;k < j;k++) {
             min_left = min(min_left,intervals[k][0]);
@@ -43,9 +48,8 @@ public:
 
         return result;
 
-    
+        //TC : O(n)
+        //SC : O(n)
 
-
-        
     }
 };
