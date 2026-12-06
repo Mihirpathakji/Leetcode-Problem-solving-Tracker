@@ -3,11 +3,7 @@ public:
 
     vector<vector<int>> insert(vector<vector<int>>& intervals, vector<int>& newInterval) {
 
-        //1.We know that there will be a set of vectors that are strictly less than the [1,3].
-
         int n = intervals.size();
-
-        //if the rightmost end of the current interval is less than the leftmost end of the newInterval than the current interval lies on the left hand side.
 
         int i = 0;
         for(i = 0;i < n;i++) {
