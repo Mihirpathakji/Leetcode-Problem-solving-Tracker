@@ -3,17 +3,9 @@ public:
 
     int findCheapestPrice(int n, vector<vector<int>>& flights, int src, int dst, int k) {
 
-        //Use - Priority Queue. 
-        //Suppose we reach the dst within 5 stops and cost is 10. and we reach the destination within 2 stops but the cost is 40.
-        //and k  = 2 given in q. i.e for the same "dst" we need to do within the k = 2 stops.thereby we prefer the lesser stops. First priority becomes stops rather than the cost Since whatever be the cost it should be done within <= k stops.
+        queue<pair<int,pair<int,int>>>pq;
 
-        priority_queue<pair<int,pair<int,int>>,vector<pair<int,pair<int,int>>>,greater<pair<int,pair<int,int>>>>pq;//{stops,reach this node with this cost.   
-
-        pq.push({0,{src,0}});//
-
-        //price is the answer we need . we will store them in an vector.
-
-        //we will store the price to reach every vertex.Since we need to Minimize it.
+        pq.push({0,{src,0}});
 
         unordered_map<int,vector<pair<int,int>>>adj_list;
 
@@ -28,15 +20,14 @@ public:
 
         }
 
-
         vector<int>prices(n,INT_MAX); 
         prices[src] = 0;      
 
         while(!pq.empty()) {
 
-            int current_stops = pq.top().first; 
-            int u = pq.top().second.first;
-            int prev_cost = pq.top().second.second;
+            int current_stops = pq.front().first; 
+            int u = pq.front().second.first;
+            int prev_cost = pq.front().second.second;
 
             pq.pop();
 
@@ -55,6 +46,7 @@ public:
         if(prices[dst] == INT_MAX) {
             return -1;
         }
+
         return prices[dst];
 
         
