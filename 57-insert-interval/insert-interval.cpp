@@ -7,9 +7,10 @@ public:
 
         int i = 0;
         for(i = 0;i < n;i++) {
-            if(intervals[i][1] >= newInterval[0]) {
-                break;
+            if(intervals[i][1] < newInterval[0]) {
+                continue;
             }
+            break;
         }   
 
         int j = i;
@@ -41,6 +42,10 @@ public:
         }   
 
         return result;
+
+    
+
+
         
     }
 };
