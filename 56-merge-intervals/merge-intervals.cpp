@@ -14,13 +14,10 @@ public:
         while(i < n-1) {
 
             if(intervals[i+1][0] <= e) {
-                //OVERLAPPING FOUND . EXTEND THE CURRENT WINDOW.
                 s = min(s,intervals[i+1][0]);
                 e = max(e,intervals[i+1][1]);
             }
             else {
-                //CURRENT WINDOW CANNOT BE EXTENDED FURTHER. IT HAS TO BE PUSHED.
-                //i+1 th cannot be merged.
                 ans.push_back({s,e});//{n-2,n-2}
                 s = intervals[i+1][0];
                 e = intervals[i+1][1];
