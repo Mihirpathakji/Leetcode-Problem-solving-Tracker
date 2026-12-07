@@ -2,42 +2,37 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
 
-        sort(intervals.begin(),intervals.end());
-
         int n = intervals.size();
 
-        if(n == 1) 
-        return intervals;
-        
+        sort(intervals.begin(),intervals.end());
         int s = intervals[0][0];
         int e = intervals[0][1];
 
-        bool enditer = false;
+        int i = 0;
+        vector<vector<int>>ans;
+        
+        while(i < n-1) {
 
-        vector<vector<int>> ans;
-
-        for(int i=0; i<intervals.size()-1; i++) {
-            
-            int currs = intervals[i+1][0];
-            int curre = intervals[i+1][1];
-
-            if((e >= currs && e <= curre) || (currs >= s && currs <= e)) {
-                s = min(s,currs);
-                e = max(e,curre);
+            if(intervals[i+1][0] <= e) {
+                //OVERLAPPING FOUND . EXTEND THE CURRENT WINDOW.
+                s = min(s,intervals[i+1][0]);
+                e = max(e,intervals[i+1][1]);
             }
-
             else {
-                ans.push_back({s,e});
-                s = currs;
-                e = curre;
+                //CURRENT WINDOW CANNOT BE EXTENDED FURTHER. IT HAS TO BE PUSHED.
+                //i+1 th cannot be merged.
+                ans.push_back({s,e});//{n-2,n-2}
+                s = intervals[i+1][0];
+                e = intervals[i+1][1];
             }
+
+            i++;
         }
 
         ans.push_back({s,e});
-        
         return ans;
 
-        //TC : O(n*logn)
+        //TC : O(nlogn)
         //SC : O(n)
     }
 };
