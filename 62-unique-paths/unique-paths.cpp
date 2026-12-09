@@ -1,38 +1,31 @@
 class Solution {
 public:
-
-    int solve(int m,int n,int i,int j,vector<vector<int>>&dp) {
-        
-        
-        if(i < 0 || j < 0) {
-            return 0;
-        }
-
-        if(dp[i][j]!=-1) {
-            return dp[i][j];
-        }
- 
-        if(i == j && j == 0) {
-            return dp[i][j] = 1;
-        }
-
-        if( (i == 0) || ( j == 0 )) {
-            return dp[i][j] = 1;
-        }
-
-        return dp[i][j] = solve(m,n,i-1,j,dp) + solve(m,n,i,j-1,dp);//
-
-    }
-
     int uniquePaths(int m, int n) {
 
+        vector<vector<int>>dp(m,vector<int>(n,0));
 
-        int i = m-1;
-        int j = n-1;
+       //Bottom to up .Solve the smallest test case at first. Thereby repeatedly make the use of the smallest test cases.
 
-        vector<vector<int>>dp(m,vector<int>(n,-1));
+       dp[m-1][n-1] = 1;//Only one way to reach m-1*n-1 from m-1*n-1 i.e stay there only.
+       
+       //we make the use of them and build up larger test cases. i.e make the use of the smallest (BOTTOM-MOST) TEST CASES. i.e m-1*n-1. make use of it. 
+       
+       for(int i = 0;i < m;i++) {
+            dp[i][n-1] = 1;
+       }
+    
+        for(int j = 0;j < n;j++) {
+            dp[m-1][j] = 1;
+        }
+       
 
-        return solve(m,n,i,j,dp);
+        for(int i = m-2;i >= 0;i--) {
+            for(int j = n-2;j >=0 ;j--) {
+                dp[i][j] = dp[i+1][j]+dp[i][j+1];
+            }
+        }
 
+        return dp[0][0];
+        
     }
 };
