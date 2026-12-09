@@ -8,8 +8,6 @@ public:
         int m = obstacleGrid.size();
         int n = obstacleGrid[0].size();
 
-        //If obstacle on any path than take it's contribution to be 0.
-
         vector<vector<long long >>dp(m,vector<long long>(n,0));
 
         for(int i = m-1;i>=0;i--) {
@@ -30,7 +28,7 @@ public:
             for(int j = n-2;j>=0;j--) {
                 
                 if(obstacleGrid[i][j] !=1)
-                dp[i][j] = ((dp[i+1][j] % MOD) + (dp[i][j+1] % MOD)) % MOD; 
+                dp[i][j] = dp[i+1][j] + dp[i][j+1] ; 
             }
         }
 
