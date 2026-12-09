@@ -3,6 +3,10 @@ public:
 
     int solve_my_dp(int i,int j,int m,int n,vector<vector<int>>& dp,vector<vector<int>>& obstacleGrid) {
 
+        if(i == m || j == n) {
+            return 0;
+        }
+
         if(dp[i][j]!=-1) {
             return dp[i][j];
         }
@@ -13,27 +17,6 @@ public:
 
         if(i == m-1 && j == n-1 && obstacleGrid[i][j] !=1) {
             return dp[i][j] = 1;
-        }
-
-        if(i == m-1) {
-            for(int k = j;k < n;k++) {
-                if(obstacleGrid[i][k] == 1) {
-                    return dp[i][j] = 0;
-                }
-            }
-
-            return dp[i][j] = 1;
-        }
-
-        if(j == n-1) {
-            
-            for(int k = i;k < m;k++) {
-                if(obstacleGrid[k][j] == 1) {
-                    return dp[i][j] = 0;
-                }
-            }
-
-            return dp[i][j] = 1; 
         }
 
         if(obstacleGrid[i][j]!=1)
