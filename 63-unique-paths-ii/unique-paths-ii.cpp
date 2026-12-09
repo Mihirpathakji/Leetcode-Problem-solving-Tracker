@@ -3,8 +3,12 @@ public:
 
     int solve_my_dp(int i,int j,int m,int n,vector<vector<int>>& dp,vector<vector<int>>& obstacleGrid) {
 
-        if(dp[i][j]!=0) {
+        if(dp[i][j]!=-1) {
             return dp[i][j];
+        }
+
+        if(obstacleGrid[i][j] == 1) {
+            return dp[i][j] = 0;
         }
 
         if(i == m-1 && j == n-1 && obstacleGrid[i][j] !=1) {
@@ -44,7 +48,7 @@ public:
         int m = obstacleGrid.size();
         int n = obstacleGrid[0].size();
 
-        vector<vector<int>>dp(m,vector<int>(n,0));
+        vector<vector<int>>dp(m,vector<int>(n,-1));
 
         int i = 0;
         int j = 0;
