@@ -23,8 +23,6 @@ public:
         int j = 0;
 
         vector<vector<int>>dp(m,vector<int>(m,INT_MAX));
-        
-        //SOLVE THE LARGEST TEST CASE AT FIRST. THEREBY WENT AHEAD TO SOLVE SMALLER ONES . THEREBY ONCE WE REACHED THE FINAL BASE CASE VALUES RETURNED WITH THE values of the smaller ones obtained.
 
         return min_path(i,j,m,triangle,dp);
 
