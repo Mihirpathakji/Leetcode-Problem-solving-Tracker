@@ -2,7 +2,7 @@ class Solution {
 public:
 
     int solve_my_dp(int index,int buy,int n,vector<int>&prices,vector<vector<int>>&dp) {
-        
+
         if(index == n) {
             return 0;
         }
@@ -15,19 +15,19 @@ public:
 
         if(!buy) {
 
-            int take = -prices[index] + solve_my_dp(index+1,1,n,prices,dp);//
-            int not_take = solve_my_dp(index+1,0,n,prices,dp);//
+            int bought = -prices[index] + solve_my_dp(index+1,1,n,prices,dp);
+            int not_bought = solve_my_dp(index+1,0,n,prices,dp);
 
-            profit = max(take,not_take);
+            profit = max(bought,not_bought);
             
         }
 
         else {
 
-            int take = prices[index] + solve_my_dp(index+1,0,n,prices,dp);
-            int not_take = solve_my_dp(index+1,1,n,prices,dp);
+            int sold = prices[index] + solve_my_dp(index+1,0,n,prices,dp);
+            int not_sold = solve_my_dp(index+1,1,n,prices,dp);
 
-            profit = max(take,not_take);
+            profit = max(sold,not_sold);
         }
 
         
@@ -42,7 +42,7 @@ public:
         vector<vector<int>>dp(n,vector<int>(2,-1e9));
 
         int i = 0;
-        return solve_my_dp(i,0,n,prices,dp);//
+        return solve_my_dp(i,0,n,prices,dp);
         
     }
 };
