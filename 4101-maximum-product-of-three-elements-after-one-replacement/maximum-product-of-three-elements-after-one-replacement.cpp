@@ -13,8 +13,8 @@ public:
 
         for(int i = 0;i < nums.size();i++) {
             if(nums[i] > mex1) {
-                mex2 = mex1;//
-                mex1 = nums[i];//5.
+                mex2 = mex1;
+                mex1 = nums[i];
             }
             else if(nums[i]  > mex2) {
                 mex2 = nums[i];
