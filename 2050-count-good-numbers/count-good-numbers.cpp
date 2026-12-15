@@ -1,33 +1,38 @@
 class Solution {
 public:
 
-    int MOD = 1e9+7;
+    int M = 1e9+7;
+    
+    long long Binary_exponen_iterative(long long a, long long b) {
+            
+        long long ans = 1;
 
-    long long find_power(long long a, long long b) {
+        while(b) {
+            
+            if(b&1) {
+                ans = (ans * a) % M;
+            }
 
-        if(b == 0) {
-            return 1;
+            a = (a * a) % M;
+
+            b >>= 1;
         }
 
-        long long half = find_power(a,b/2);
+        return ans;
 
-        long long result = (half*half) % MOD;
-
-        if(b%2 == 1) {
-            result = (result* a) % MOD;
-        }
-
-       return result;     
+        //TC : log2(b).
 
     }
-
 
     int countGoodNumbers(long long n) {
 
         int no_odd_indices = n/2;
         int no_even_indices = (n+1)/2;
 
-        return (find_power(5,(n+1)/2) * find_power(4,n/2))%MOD;
+        return (Binary_exponen_iterative(5,(n+1)/2) * Binary_exponen_iterative(4,n/2))%M;
+
+        //TC : log2b.
+        //SC : O(1).
         
     }
 };
