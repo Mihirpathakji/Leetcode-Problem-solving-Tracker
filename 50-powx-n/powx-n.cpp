@@ -1,31 +1,39 @@
 class Solution {
 public:
-    long double binpow(long double a, long long b) {
 
-        long double ans = 1;
+    long long MOD = 1e9 +7;
 
-        while(b > 0){
+    long double binary_exponen_iterative(long double x,long long n){
 
-            if(b & 1){
-                ans *= a;
+        long double ans = 1.;
+
+        while(n){
+
+            if((n&1) == 1) {
+                ans = (ans * x);
             }
-            a *= a;
-            b /= 2;
+
+            x = (x*x);
+
+            n >>=1;
+
         }
-        
+
         return ans;
+
+
     }
 
     double myPow(double x, int n) {
-        
-        long long n1 = n;
-        long double base = x;
 
+        long long n1 = n;
+        long double x1 = x;
         if(n1 < 0) {
-            base = 1/base;
-            n1 = -n1;
+            n1 *= -1; 
+            x1 = 1/x1;
         }
 
-        return binpow(base, n1);
+        return binary_exponen_iterative(x1,n1);
+
     }
 };
