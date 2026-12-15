@@ -1,7 +1,7 @@
 class Solution {
 public:
 
-    void dfs_giving_myans(int row,int col,vector<vector<int>>& land,vector<vector<int>>&ans,int& xmax,int& ymax) {
+    void dfs_giving_myans(int row,int col,vector<vector<int>>& land,int& xmax,int& ymax) {
 
         land[row][col] = 0;
 
@@ -17,7 +17,7 @@ public:
                 xmax = max(xmax,row+row_dir[i]);
                 ymax = max(ymax,col+col_dir[i]);
               
-                dfs_giving_myans(row + row_dir[i],col + col_dir[i],land,ans,xmax,ymax);
+                dfs_giving_myans(row + row_dir[i],col + col_dir[i],land,xmax,ymax);
             }
         }   
     }
@@ -28,7 +28,7 @@ public:
         int m = land.size();
         int n = land[0].size();
 
-        vector<vector<int>>ans;    
+        vector<vector<int>>ans;
 
         for(int i = 0;i < m;i++) {
             for(int j =0;j < n;j++) {   
@@ -38,8 +38,8 @@ public:
                     int imax = i;
                     int jmin = j;
                     int jmax = j;
-                    dfs_giving_myans(i,j,land,ans,imax,jmax);
-                    ans.push_back({imin,jmin,imax,jmax});
+                    dfs_giving_myans(i,j,land,imax,jmax);//
+                    ans.push_back({imin,jmin,imax,jmax});//
                 }
             }
         }
