@@ -21,19 +21,22 @@ public:
 
         return ans;
 
-
     }
 
     double myPow(double x, int n) {
 
         long long n1 = n;
         long double x1 = x;
+
         if(n1 < 0) {
             n1 *= -1; 
             x1 = 1/x1;
         }
 
         return binary_exponen_iterative(x1,n1);
+
+        //TC : O(log2n)
+        //SC : O(1)
 
     }
 };
