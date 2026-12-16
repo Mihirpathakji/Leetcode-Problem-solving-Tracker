@@ -15,7 +15,6 @@ public:
         int total_cost = 0;
 
         if(row < row1) {
-            //ADD UP THE COST OF EVERY ROW BELOW THE row.
 
             int index = row +1; 
 
