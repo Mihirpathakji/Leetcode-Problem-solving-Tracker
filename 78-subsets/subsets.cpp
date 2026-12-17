@@ -1,28 +1,31 @@
 class Solution {
 public:
-    vector<vector<int>> subsets(vector<int>& nums) {
 
-        //Brute force :
+    void getallsubsets(int i,vector<int>nums,vector<vector<int>>&finalans,vector<int>&temp) {
 
-        int n = nums.size();
-        vector<vector<int>>ans;
-    
-        for(int i = 0 ;i < (1 << n); i++)
-        {
-            vector<int>list;
-            
-            for(int j = 0; j < n; j++)
-            {
-                if(i & (1 << j))
-                {
-                    list.push_back(nums[j]);
-                }
-            }
-
-            ans.push_back(list);
+        if(i == nums.size()) {
+            finalans.push_back(temp);
+            return;
         }
 
-        return ans;
+        temp.push_back(nums[i]);
+        getallsubsets(i+1,nums,finalans,temp);
 
+        temp.pop_back();
+        getallsubsets(i+1,nums,finalans,temp);
+
+    }
+
+    vector<vector<int>> subsets(vector<int>& nums) {
+        
+        vector<vector<int>>finalans;
+        vector<int>temp;
+
+        int i = 0;
+
+        getallsubsets(i,nums,finalans,temp);
+
+        return finalans;
+        
     }
 };
