@@ -10,10 +10,9 @@ public:
         st.push(0);
         int i = 1;
         int n = arr.size();
-        while(i <n ) {
+        while(i < n ) {
             if(arr[i] < arr[st.top()]) {
                 pge[i] = st.top();
-                st.push(i);
             } 
             else {
 
@@ -22,15 +21,14 @@ public:
                
                 if(st.empty())  {        
                     pge[i] = -1;
-                    st.push(i);
                 }
 
                 else {               
                     pge[i]= st.top();
-                    st.push(i);
                 }
             }
-
+            
+            st.push(i);
             i++;
         }
     }
@@ -46,26 +44,22 @@ public:
         while(i >=0) {
             if(!st.empty() && arr[i] < arr[st.top()]) {
                 nge[i] = st.top();
-                st.push(i);
-
             }
             else {
                 
                 while(!st.empty()&& arr[i] > arr[st.top()]) {
-                    st.pop();//
+                    st.pop();
                 }
 
                 if(!st.empty()) {
                     nge[i] = st.top();
-                    st.push(i);
                 }
-
                 else {
                     nge[i] = n;
-                    st.push(i);
                 }
-
             }
+            
+            st.push(i);
             i--;
         }
     }
@@ -77,27 +71,23 @@ public:
         st.push(0);
         int i = 1;
         int n = arr.size();
-        while(i <n ) {
+        while(i < n ) {
             if(arr[i] > arr[st.top()]) {
                 pse[i] = st.top();
-                st.push(i);
             } 
             else {
-
                 while(!st.empty() && arr[st.top()] > arr[i])
                     st.pop();
                
                 if(st.empty())  {        
                     pse[i] = -1;
-                    st.push(i);
                 }
 
                 else {               
                     pse[i]= st.top();
-                    st.push(i);
                 }
             }
-
+            st.push(i);
             i++;
         }
     }
@@ -113,8 +103,6 @@ public:
         while(i >=0) {
             if(!st.empty() && arr[i] > arr[st.top()]) {
                 nse[i] = st.top();
-                st.push(i);
-
             }
             else {
                 
@@ -124,15 +112,12 @@ public:
 
                 if(!st.empty()) {
                     nse[i] = st.top();
-                    st.push(i);
                 }
-
                 else {
                     nse[i] = n;
-                    st.push(i);
                 }
-
             }
+            st.push(i);
             i--;
         }
     }
