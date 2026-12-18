@@ -16,7 +16,7 @@ public:
             } 
             else {
 
-                while(!st.empty() && arr[st.top()] <= arr[i])
+                while(!st.empty() && arr[st.top()] < arr[i])
                     st.pop();
                
                 if(st.empty())  {        
@@ -47,7 +47,7 @@ public:
             }
             else {
                 
-                while(!st.empty()&& arr[i] > arr[st.top()]) {
+                while(!st.empty()&& arr[i] >= arr[st.top()]) {
                     st.pop();
                 }
 
@@ -133,7 +133,7 @@ public:
         stack<int>st;
         nextsmaller(st,nse,nums);
 
-        vector<int>pse(n,-1);
+        vector<int>pse(n,-1);//
     
         while(!st.empty()){
             st.pop();
@@ -145,7 +145,6 @@ public:
             int no_valid_ends = nse[i]-i;
 
             total_sum1 = total_sum1 + (no_valid_starts*1ll*no_valid_ends*nums[i]);
-
         }
         
         long long total_sum2 = 0;
@@ -170,7 +169,6 @@ public:
         }
         
         return total_sum2-total_sum1;
-
     
     }
 };
