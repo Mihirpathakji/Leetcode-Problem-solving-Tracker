@@ -26,7 +26,6 @@ public:
 
     int longestIncreasingPath(vector<vector<int>>& matrix) {
        
-        //USE MEMOIZATION.
         int m = matrix.size();
         int n = matrix[0].size();
 
@@ -48,5 +47,7 @@ public:
 
         return mx_len;
 
+        //TC = O(m*n)
+        //SC = O(m*n)
     }
 };
