@@ -15,9 +15,7 @@ public:
                 i++;
             }
             else {
-                while(i < s1.length() && s2[j]!=s1[i]) {
-                    i++;
-                }
+                i++;
             }
         }
 
@@ -36,7 +34,6 @@ public:
         sort(words.begin(), words.end(), [](string &a, string &b) {
             return a.size() < b.size();
         });
-
         int i = n-1;
 
         for(int j = 0;j <= n;j++) {
