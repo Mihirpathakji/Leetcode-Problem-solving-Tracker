@@ -34,8 +34,7 @@ public:
         int n = words.size();
         vector<vector<int>>dp(n,vector<int>(n+1,0));
         sort(words.begin(), words.end(), [](string &a, string &b) {
-        
-        return a.size() < b.size();
+            return a.size() < b.size();
         });
 
         int i = n-1;
@@ -63,6 +62,9 @@ public:
         }
 
         return dp[0][0];
+
+        //TC = O(n^2*l)
+        //SC = O(n^2)
         
     }
 };
