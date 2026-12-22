@@ -10,34 +10,36 @@
 class Solution {
 public: 
 
-    TreeNode* preorder(TreeNode* root,unordered_map<TreeNode*,TreeNode*>&mp) {
+    void levelorder(TreeNode* root,unordered_map<TreeNode*,TreeNode*>&mp,queue<TreeNode*>&q) {
 
 
-        if(!root) {
-            return NULL;
-        }
+        while(!q.empty()) {
 
-        if(root->left) {
-            mp[root->left] = root;
-        }
-        TreeNode* left = preorder(root->left,mp);
+            TreeNode* node = q.front();
+            q.pop();
 
-        if(root->right) {
-            mp[root->right] = root;
-        }
+            if(node->left) {
+                mp[node->left] = node;
+                q.push(node->left);
+            }
 
-        TreeNode* right = preorder(root->right,mp);
+            if(node->right) {
+                mp[node->right] = node;
+                q.push(node->right);
+            }
 
-        return NULL;    
+        } 
 
     }  
 
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
 
         unordered_map<TreeNode*,TreeNode*>mp;
-        preorder(root,mp);
-    
+
         queue<TreeNode*>q;
+        q.push(root);
+        levelorder(root,mp,q);
+
         unordered_map<TreeNode*,bool>visited;
         q.push(target);
         visited[target] = 1;
